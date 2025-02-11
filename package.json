@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "api-search-com-dep.js",
   "scripts": {
-    "start": "node api-search_communes.js"
+    "start": "node api-search-com-dep"
   },
   "keywords": [],
   "author": "",
