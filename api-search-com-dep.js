@@ -38,7 +38,7 @@ app.get('/search_comdep', async (req, res) => {
         nom || ' (' || insee_dep || ')' as display,
         'commune' as type
       FROM decoupages.communes
-      WHERE nom ILIKE '%' || $1 || '%'
+      WHERE nom ILIKE $1 || '%'
       ORDER BY insee_com, insee_arm NULLS FIRST
       LIMIT 4
     `;
@@ -51,7 +51,7 @@ app.get('/search_comdep', async (req, res) => {
              nom_dep || ' (' || insee_dep || ')' as display,
              'department' as type
       FROM decoupages.communes
-      WHERE nom_dep ILIKE '%' || $1 || '%'
+      WHERE nom_dep ILIKE $1 || '%'
       LIMIT 4
     `;
     const depsResult = await pool.query(departmentsQuery, [queryString]);
