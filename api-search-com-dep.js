@@ -23,7 +23,7 @@ app.use(cors());
 app.use(express.json());
 
 // Endpoint de recherche de communes / départements
-app.get('/search_communes', async (req, res) => {
+app.get('/search_comdep', async (req, res) => {
   try {
     const queryString = req.query.q;
     if (!queryString || queryString.length < 3) {
